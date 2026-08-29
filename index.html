@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Стоматология ТрИ-Дент — современная стоматология в Стерлитамаке</title>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --blue: #7fb3d5;
+            --blue-dark: #336b87;
+            --blue-light: #e6f2f7;
+            --cyan: #8fbc8f;
+            --green-light: #e0f0e3;
+            --gray: #f4f9fc;
+            --text: #2c3e50;
+            --text-light: #5c7a8a;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+            color: var(--text);
+            background-color: var(--gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            border-radius: 4px;
+        }
+
+        section {
+            padding: 70px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7fb3d5 0%, #8fbc8f 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(127, 179, 213, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 30px rgba(127, 179, 213, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--blue-dark);
+            border: 2px solid var(--blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--blue-light);
+            color: var(--blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(51, 107, 135, 0.15);
+            border-color: var(--cyan);
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+            padding: 12px 0;
+            transition: var(--transition);
+        }
+
+        .header-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--blue-dark);
+            letter-spacing: -0.5px;
+            transform: translateY(-6px); /* Поднимаем логотип немного выше */
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--blue);
+        }
+
+        .logo span {
+            background: var(--blue-dark);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-contacts {
+            display: flex;
+            align-items: center;
+            gap: 20px; /* Увеличил отступ между элементами для гармонии */
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        .header-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-contact-item i {
+            font-size: 1.2rem;
+            color: var(--blue);
+            flex-shrink: 0;
+        }
+
+        .header-phone {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+
+        .btn-header {
+            padding: 10px 24px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== НАВИГАЦИЯ ===== */
+        .main-nav {
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            border-bottom: 1px solid #e8f0f4;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .main-nav .nav-list {
+            display: flex;
+            list-style: none;
+            margin: 0 auto;
+            padding: 0;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            justify-content: center;
+        }
+
+        .main-nav .nav-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            padding: 14px 22px;
+            color: #5c7a8a;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover {
+            color: var(--blue-dark);
+            background: #f0f7fb;
+        }
+
+        .nav-item.active {
+            color: var(--blue-dark);
+            border-bottom-color: var(--cyan);
+            background: #e6f2f7;
+        }
+
+        .burger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--blue-dark);
+            cursor: pointer;
+            padding: 8px;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 798px) {
+            .burger {
+                display: block;
+            }
+            .main-nav .nav-list {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #ffffff;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+                justify-content: flex-start;
+                margin: 0;
+            }
+            .main-nav .nav-list.open {
+                display: flex;
+            }
+            .nav-item {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid #eef4f7;
+            }
+            .nav-item:last-child {
+                border-bottom: none;
+            }
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            background: linear-gradient(135deg, #e6f2f7 0%, #e0f0e3 100%);
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--blue-dark);
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* ===== О НАС ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-text p {
+            margin-bottom: 18px;
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        /* ===== ДОКУМЕНТЫ ===== */
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .doc-card {
+            background: var(--white);
+            padding: 30px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #e8f0f4;
+            cursor: pointer;
+        }
+
+        .doc-card:hover {
+            border-color: #b3d9ef;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .doc-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--blue);
+        }
+
+        .doc-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .doc-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== УСЛУГИ ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e8f0f4;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #b3d9ef, #c8e6c9);
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+            height: 5px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card h3 {
+            color: var(--blue-dark);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .service-price {
+            font-weight: 700;
+            color: var(--blue-dark);
+            font-size: 1.1rem;
+        }
+
+        /* ===== СПЕЦИАЛИСТЫ ===== */
+        .specialists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .specialist-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            padding-bottom: 25px;
+            border: 1px solid #e8f0f4;
+            cursor: pointer;
+        }
+
+        .specialist-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: #cde3ef;
+        }
+
+        .specialist-avatar {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #e0f0f5, #d8ebd8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #a0c4d8;
+            margin-bottom: 15px;
+        }
+
+        .specialist-card h3 {
+            color: var(--blue-dark);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .specialist-role {
+            color: #4c8b6f;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .specialist-exp {
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .btn-details {
+            background: none;
+            border: none;
+            color: var(--blue);
+            font-size: 0.85rem;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-details:hover {
+            color: var(--blue-dark);
+            text-decoration: underline;
+        }
+
+        /* ===== ПРЕЙСКУРАНТ ===== */
+        .prices-table {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #e8f0f4;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .prices-table th,
+        .prices-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eef4f7;
+        }
+
+        .prices-table th {
+            background: #f0f7fb;
+            color: var(--blue-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .prices-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .prices-table tr:hover td {
+            background: #f4fafd;
+        }
+
+        .prices-code {
+            font-weight: 600;
+            color: var(--text-light);
+            min-width: 70px;
+        }
+
+        .prices-name {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .prices-value {
+            font-weight: 700;
+            color: var(--blue-dark);
+            white-space: nowrap;
+        }
+
+        /* ===== ГРАФИК ПРИЕМА ===== */
+        .schedule-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid #e8f0f4;
+            min-width: 700px;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 14px 18px;
+            text-align: center;
+            border-bottom: 1px solid #eef4f7;
+        }
+
+        .schedule-table th {
+            background: #f0f7fb;
+            color: var(--blue-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .schedule-table td:first-child {
+            font-weight: 600;
+            color: var(--blue-dark);
+            text-align: left;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .schedule-table tr:hover td {
+            background: #f4fafd;
+        }
+
+        /* ===== КОНТАКТЫ (тёмный блок) ===== */
+        .contacts-dark {
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 70px 0;
+        }
+
+        .contacts-dark .section-title {
+            color: #ffffff;
+        }
+
+        .contacts-dark .section-title::after {
+            background: linear-gradient(90deg, #7fb3d5, #8fbc8f);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contacts-dark .contact-info-single {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contacts-dark .contact-info-single p {
+            color: #e0e0e0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contacts-dark .contact-info-single i {
+            font-size: 1.5rem;
+            color: #7fb3d5;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contacts-dark .contact-form {
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: var(--radius);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e8f0f4;
+            color: var(--text);
+        }
+
+        .contact-form h3 {
+            color: var(--blue-dark);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #dde9ef;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: #fafdfe;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(127, 179, 213, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .consent-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 18px;
+        }
+
+        .consent-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--blue);
+            cursor: pointer;
+        }
+
+        .consent-checkbox a {
+            color: var(--blue-dark);
+            text-decoration: underline;
+        }
+
+        /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(51, 107, 135, 0.4);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 35px 30px;
+            max-width: 700px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            transform: translateY(30px);
+            transition: var(--transition);
+            border: 1px solid #e8f0f4;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #a0b8c4;
+            transition: var(--transition);
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #336b87;
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            color: var(--blue-dark);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.6rem;
+        }
+
+        .modal-specialist-info p {
+            margin-bottom: 12px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .modal-specialist-info strong {
+            color: var(--blue-dark);
+        }
+
+        /* Стили для PDF модалки */
+        .pdf-modal .modal {
+            max-width: 900px;
+            width: 90%;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: #f4f9fc;
+        }
+
+        .pdf-modal .modal-close {
+            color: var(white);//#2c3e50;
+            font-size: 2rem;
+        }
+
+        .pdf-modal .pdf-container {
+            flex: 1;
+            width: 100%;
+            border: none;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .pdf-modal iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        /* ===== ФУТЕР (самый тёмный) ===== */
+        .footer {
+            background: #0f1a24;
+            color: #b0c4d4;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #1e2c38;
+        }
+
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer a {
+            color: #8fbc8f;
+            font-weight: 600;
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 992px) {
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-top {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 795px) {
+            section {
+                padding: 50px 0;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .header-contacts {
+                gap: 12px;
+                font-size: 0.85rem;
+                justify-content: center;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .prices-table th,
+            .prices-table td {
+                padding: 12px 14px;
+                font-size: 0.9rem;
+            }
+            .schedule-table th,
+            .schedule-table td {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+            }
+            .footer .container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-header {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+            .contact-info-single {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="header-top">
+                <div class="logo">
+                    <span class="logo-icon">🦷</span>
+                    <span>ТрИ-Дент</span>
+                </div>
+                <div class="header-contacts">
+                    <!-- Первый адрес -->
+                    <div class="header-contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>г. Стерлитамак, ул. Ибрагимова, д. 12</span>
+                    </div>
+                    <!-- Второй адрес -->
+                    <div class="header-contact-item">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>г. Стерлитамак, ул. Артема, д. 103</span>
+                    </div>
+                    <!-- Режим работы -->
+                    <div class="header-contact-item">
+                        <i class="bi bi-clock-fill"></i>
+                        <span>пн–пт: 09:00–19:00 <br>сб, вс: выходной</span>
+                    </div>
+                    <!-- Телефон -->
+                    <div class="header-contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <span class="header-phone">+7 (919) 618-01-24</span>
+                    </div>
+                    <!-- Кнопка записи -->
+                    <button class="btn btn-primary btn-header" onclick="openModal('appointment')">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav class="main-nav" id="mainNav">
+        <div class="container nav-container">
+            <button class="burger" id="burgerBtn" aria-label="Меню">
+                <i class="bi bi-list"></i>
+            </button>
+            <ul class="nav-list" id="navList">
+                <a href="#about"><li class="nav-item active" data-target="about">О нас</li></a>
+                <a href="#docs"></href><li class="nav-item" data-target="docs">Документы</li></a>
+                <a href="#services"></href><li class="nav-item" data-target="services">Услуги</li></a>
+                <a href="#specialists"></href><li class="nav-item" data-target="specialists">Специалисты</li></a>
+                <a href="#prices"></href><li class="nav-item" data-target="prices">Цены</li></a>
+                <a href="#schedule"></href><li class="nav-item" data-target="schedule">График приема</li></a>
+                <a href="#contacts"></href><li class="nav-item" data-target="contacts">Контакты</li></a>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ГЕРОЙ -->
+    <div class="hero">
+        <div class="container">
+            <h1>Стоматология «ТрИ-Дент»</h1>
+            <p>Добро пожаловать в семейную стоматологию в городе Стерлитамак. Мы предоставляем широкий спектр услуг: лечение, протезирование, имплантация, чистка, отбеливание. Будем рады вам помочь в том, чтобы ваши зубы были здоровыми, а улыбка красивой.</p>
+            <button class="btn btn-primary" style="font-size:1.1rem; padding:14px 36px;" onclick="openModal('appointment')">Записаться на прием</button>
+        </div>
+    </div>
+
+    <!-- О НАС -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">О нас</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>«ТрИ-Дент»</strong> — семейная стоматология в Стерлитамаке, где заботятся о здоровье ваших зубов. Мы предлагаем полный спектр услуг: от профилактической чистки до сложного протезирования и имплантации. Наши специалисты используют современное оборудование и материалы, обеспечивая комфорт и безопасность каждого пациента.</p>
+                    <p>Мы понимаем, что посещение стоматолога может вызывать беспокойство, поэтому создаём максимально доброжелательную атмосферу. Наша цель — сделать процесс лечения прозрачным, объяснить каждый шаг и подобрать оптимальный план, учитывая ваши пожелания и финансовые возможности.</p>
+                    <button class="btn btn-outline" style="margin-top:10px;" onclick="openModal('about')">Подробнее</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДОКУМЕНТЫ -->
+    <section id="docs" style="background:#ffffff;">
+        <div class="container">
+            <h2 class="section-title">Документы и лицензии</h2>
+            <div class="docs-grid">
+                <div class="doc-card" onclick="openPdfModal('license.pdf')">
+                    <div class="doc-icon"><i class="bi bi-file-earmark-text"></i></div>
+                    <h3>Лицензия на медицинскую деятельность</h3>
+                    <p>№ Л041-01170-02/00313394 от 16.05.2017 г.</p>
+                </div>
+                <div class="doc-card" onclick="openPdfModal('https://example.com/sanitary.pdf')">
+                    <div class="doc-icon"><i class="bi bi-shield-check"></i></div>
+                    <h3>Санитарно-эпидемиологическое заключение</h3>
+                    <p>№ 00.00.00.000.0.000000.00.00 от ДД.ММ.ГГГГ г.</p>
+                </div>
+                <div class="doc-card" onclick="openPdfModal('https://example.com/registration.pdf')">
+                    <div class="doc-icon"><i class="bi bi-bank"></i></div>
+                    <h3>Свидетельство о регистрации</h3>
+                    <p>ОГРН 1160280119889, ИНН 0268078642</p>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:30px; color:var(--text-light);">* Нажмите на документ для просмотра.</p>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Терапевтическая стоматология</h3>
+                    <p>Лечение кариеса, пульпита, эстетическая реставрация.</p>
+                    <div class="service-price">от 0 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Профессиональная гигиена</h3>
+                    <p>Отбеливание.</p>
+                    <div class="service-price">от 0 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Имплантация</h3>
+                    <p>Восстановление зубов с помощью имплантатов.</p>
+                    <div class="service-price">по запросу</div>
+                </div>
+                <div class="service-card">
+                    <h3>Протезирование</h3>
+                    <p>Коронки, мосты, съёмные протезы.</p>
+                    <div class="service-price">от 0 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Хирургия</h3>
+                    <p>Удаление зубов любой сложности.</p>
+                    <div class="service-price">от 0 ₽</div>
+                </div>
+                <div class="service-card">
+                    <h3>Рентгенография</h3>
+                    <p>Прицельные снимки, панорамная диагностика.</p>
+                    <div class="service-price">0 ₽</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- СПЕЦИАЛИСТЫ -->
+    <section id="specialists" style="background:#ffffff;">
+        <div class="container">
+            <h2 class="section-title">Наши специалисты</h2>
+            <div class="specialists-grid" id="specialistsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ЦЕНЫ (ПРЕЙСКУРАНТ) -->
+    <section id="prices">
+        <div class="container">
+            <h2 class="section-title">Прейскурант услуг</h2>
+            <div class="prices-table-wrapper">
+                <table class="prices-table">
+                    <thead>
+                        <tr>
+                            <th>Код</th>
+                            <th>Наименование услуги</th>
+                            <th>Цена</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="prices-code">А16.07.001</td><td class="prices-name">Консультация врача-стоматолога</td><td class="prices-value">Бесплатно</td></tr>
+                        <tr><td class="prices-code">А16.07.002</td><td class="prices-name">Рентген снимок</td><td class="prices-value">0 ₽</td></tr>
+                        <tr><td class="prices-code">А16.07.003</td><td class="prices-name">Ультразвуковая чистка</td><td class="prices-value">от 0 ₽</td></tr>
+                        <tr><td class="prices-code">А16.07.004</td><td class="prices-name">Лечение кариеса</td><td class="prices-value">0 ₽</td></tr>
+                        <tr><td class="prices-code">А16.07.005</td><td class="prices-name">Лечение пульпита</td><td class="prices-value">00 ₽</td></tr>
+                        <tr><td class="prices-code">А16.07.006</td><td class="prices-name">Удаление зуба</td><td class="prices-value">от 0 ₽</td></tr>
+                        <tr><td class="prices-code">А16.07.007</td><td class="prices-name">Протезирование</td><td class="prices-value">от 0 ₽</td></tr>
+                        <tr><td class="prices-code">А16.07.008</td><td class="prices-name">Съёмный протез</td><td class="prices-value">0 ₽</td></tr>
+                        <tr><td class="prices-code">А16.07.009</td><td class="prices-name">Имплантация</td><td class="prices-value">по запросу</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="text-align:center; margin-top:20px; color:var(--text-light);">* Точная стоимость определяется после осмотра и составления плана лечения.</p>
+        </div>
+    </section>
+
+    <!-- ГРАФИК ПРИЕМА (РАСПИСАНИЕ ВРАЧЕЙ) -->
+    <section id="schedule" style="background:#ffffff;">
+        <div class="container">
+            <h2 class="section-title">График приема врачей</h2>
+            <div class="schedule-table-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Врач</th>
+                            <th>Пн</th>
+                            <th>Вт</th>
+                            <th>Ср</th>
+                            <th>Чт</th>
+                            <th>Пт</th>
+                            <th>Сб</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Ишмурзин И.И. (хирург, ортопед)</td><td>10:00–19:00</td><td>10:00–19:00</td><td>—</td><td>10:00–19:00</td><td>—</td><td>—</td></tr>
+                        <tr><td>Газизуллина Р.И. (терапевт)</td><td>9:00–18:00</td><td>9:00–18:00</td><td>9:00–18:00</td><td>9:00–18:00</td><td>—</td><td>—</td></tr>
+                        
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ (тёмный блок) -->
+    <section id="contacts" class="contacts-dark">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-info-single">
+                    <p><i class="bi bi-geo-alt-fill"></i> респ. Башкортостан, г. Стерлитамак, ул. Ибрагимова, д. 12</p>
+                    <p><i class="bi bi-geo-alt-fill"></i> респ. Башкортостан, г. Стерлитамак, ул. Артёма, д. 103</p>
+                    <p><i class="bi bi-telephone-fill"></i> +7 (919) 618-01-24</p>
+                    <p><i class="bi bi-envelope-fill"></i> mail@mail.ru</p>
+                    <p><i class="bi bi-clock-fill"></i> Пн–Пт: 9:00–19:00, Сб, Вс: выходной</p>
+                    <div style="border-radius: var(--radius-sm); overflow: hidden; margin-top: 10px;">
+                        <div style="width:100%; height:200px; background:linear-gradient(135deg, #2c3e50, #1a252f); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600;">
+                            <i class="bi bi-map" style="margin-right:8px;"></i> Карта проезда
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Записаться на прием</h3>
+                    <form id="appointmentForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="formName">Ваше имя *</label>
+                            <input type="text" id="formName" required placeholder="Иван Иванов">
+                        </div>
+                        <div class="form-group">
+                            <label for="formPhone">Телефон *</label>
+                            <input type="tel" id="formPhone" required placeholder="+7 (___) ___-__-__">
+                        </div>
+                        <div class="form-group">
+                            <label for="formService">Услуга</label>
+                            <select id="formService">
+                                <option>Консультация</option>
+                                <option>Терапия</option>
+                                <option>Гигиена</option>
+                                <option>Имплантация</option>
+                                <option>Протезирование</option>
+                                <option>Хирургия</option>
+                                <option>Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="formComment">Комментарий</label>
+                            <textarea id="formComment" placeholder="Укажите удобное время или дополнительные пожелания"></textarea>
+                        </div>
+                        <div class="consent-checkbox">
+                            <input type="checkbox" id="consentCheckbox" required>
+                            <label for="consentCheckbox">Я согласен на обработку персональных данных. <a href="#" onclick="alert('Документ об обработке персональных данных'); return false;">Ознакомиться</a></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%; padding:14px; font-size:1.1rem;">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР (самый тёмный) -->
+    <footer class="footer">
+        <div class="container">
+            <div>© 2026 Стоматология OOO «ТрИ-Дент»</div>
+            <div>Лицензия № Л041-01170-02/00313394 | <a href="#docs">Документы</a></div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ЗАПИСИ -->
+    <div class="modal-overlay" id="appointmentModal" onclick="closeModalOnOverlay(event, 'appointment')">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('appointment')">&times;</button>
+            <h2>Запись на прием</h2>
+            <form onsubmit="handleModalSubmit(event)">
+                <div class="form-group">
+                    <label>Ваше имя *</label>
+                    <input type="text" id="modalName" required placeholder="Введите имя">
+                </div>
+                <div class="form-group">
+                    <label>Телефон *</label>
+                    <input type="tel" id="modalPhone" required placeholder="+7 (___) ___-__-__">
+                </div>
+                <div class="form-group">
+                    <label>Желаемая дата</label>
+                    <input type="date" id="modalDate">
+                </div>
+                <div class="consent-checkbox">
+                    <input type="checkbox" id="modalConsent" required>
+                    <label for="modalConsent">Я согласен на обработку персональных данных. <a href="#" onclick="alert('Документ об обработке персональных данных'); return false;">Ознакомиться</a></label>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ СПЕЦИАЛИСТА -->
+    <div class="modal-overlay" id="specialistModal" onclick="closeModalOnOverlay(event, 'specialist')">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('specialist')">&times;</button>
+            <h2 id="specialistModalName"></h2>
+            <div class="modal-specialist-info" id="specialistModalInfo"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО "ПОДРОБНЕЕ" (О НАС) -->
+    <div class="modal-overlay" id="aboutModal" onclick="closeModalOnOverlay(event, 'about')">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('about')">&times;</button>
+            <h2>Информация</h2>
+            <div class="modal-specialist-info" style="font-size:0.95rem; line-height:1.7;">
+                <p> Информация о стоматологии.... </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ PDF -->
+    <div class="modal-overlay pdf-modal" id="pdfModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closePdfModal()">&times;</button>
+            <div class="pdf-container">
+                <iframe id="pdfFrame" src="" title="Документ PDF"></iframe>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // ДАННЫЕ СПЕЦИАЛИСТОВ (оставлены без изменений, т.к. не указаны новые данные)
+        const specialistsData = [
+   
+
+            {
+                name: 'Ишмурзин Ильдар Ильферович',
+                role: 'Хирург, ортопед',
+                avatar: 'bi-person-circle',
+                details: {
+                    specialization: 'данные не предоставлены',
+                    experience: 'данные не предоставлены',
+                    education: 'данные не предоставлены',
+                    qualification: 'данные не предоставлены'
+                }
+            },
+            {
+                name: 'Газизуллина Регина Ильдусовна',
+                role: 'Терапевт',
+                avatar: 'bi-person-circle',
+                details: {
+                    specialization: 'данные не предоставлены',
+                    experience: 'данные не предоставлены',
+                    education: 'данные не предоставлены',
+                    qualification: 'данные не предоставлены'
+                }
+            }
+        ];
+
+        // ГЕНЕРАЦИЯ КАРТОЧЕК СПЕЦИАЛИСТОВ
+        function renderSpecialists() {
+            const grid = document.getElementById('specialistsGrid');
+            grid.innerHTML = '';
+            specialistsData.forEach((spec, index) => {
+                const card = document.createElement('div');
+                card.className = 'specialist-card';
+                card.innerHTML = `
+                    <div class="specialist-avatar">
+                        <i class="bi ${spec.avatar}" style="font-size: 5rem; color: #a0c4d8;"></i>
+                    </div>
+                    <h3>${spec.name}</h3>
+                    <div class="specialist-role">${spec.role}</div>
+                    <div class="specialist-exp">Стаж ${spec.details.experience.replace('Стаж ', '')}</div>
+                    <button class="btn-details" onclick="openSpecialistModal(${index})">Подробнее</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openSpecialistModal(index) {
+            const spec = specialistsData[index];
+            document.getElementById('specialistModalName').textContent = spec.name;
+            const info = document.getElementById('specialistModalInfo');
+            info.innerHTML = `
+                <p><strong>Специализация:</strong> ${spec.details.specialization}</p>
+                <p><strong>Стаж:</strong> ${spec.details.experience}</p>
+                <p><strong>Образование:</strong> ${spec.details.education}</p>
+                <p><strong>Повышение квалификации:</strong> ${spec.details.qualification}</p>
+            `;
+            openModal('specialist');
+        }
+
+  // УПРАВЛЕНИЕ МОДАЛЬНЫМИ ОКНАМИ
+        function openModal(type) {
+            if (type === 'appointment') {
+                document.getElementById('appointmentModal').classList.add('active');
+            } else if (type === 'about') {
+                document.getElementById('aboutModal').classList.add('active');
+            } else if (type === 'specialist') {
+                document.getElementById('specialistModal').classList.add('active');
+            }
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            if (type === 'appointment') {
+                document.getElementById('appointmentModal').classList.remove('active');
+            } else if (type === 'about') {
+                document.getElementById('aboutModal').classList.remove('active');
+            } else if (type === 'specialist') {
+                document.getElementById('specialistModal').classList.remove('active');
+            }
+            document.body.style.overflow = '';
+        }
+
+        function closeModalOnOverlay(event, type) {
+            if (event.target === event.currentTarget) {
+                closeModal(type);
+            }
+        }
+
+        // Открытие PDF
+        function openPdfModal(url) {
+            const overlay = document.getElementById('pdfModal');
+            const iframe = document.getElementById('pdfFrame');
+            iframe.src = url;
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePdfModal() {
+            const overlay = document.getElementById('pdfModal');
+            overlay.classList.remove('active');
+            document.getElementById('pdfFrame').src = '';
+            document.body.style.overflow = '';
+        }
+
+        // Закрытие PDF по клику на оверлей
+        document.getElementById('pdfModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePdfModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal('appointment');
+                closeModal('specialist');
+                closeModal('about');
+                closePdfModal();
+            }
+        });
+
+        // ОБРАБОТКА ФОРМ
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('formName').value.trim();
+            const phone = document.getElementById('formPhone').value.trim();
+            const consent = document.getElementById('consentCheckbox').checked;
+            if (name && phone && consent) {
+                alert('Спасибо, ' + name + '! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+                event.target.reset();
+            } else {
+                alert('Пожалуйста, заполните обязательные поля и дайте согласие на обработку данных.');
+            }
+        }
+
+        function handleModalSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('modalName').value.trim();
+            const phone = document.getElementById('modalPhone').value.trim();
+            const consent = document.getElementById('modalConsent').checked;
+            if (name && phone && consent) {
+                alert('Спасибо, ' + name + '! Заявка принята. Мы перезвоним вам для подтверждения.');
+                closeModal('appointment');
+                document.getElementById('modalName').value = '';
+                document.getElementById('modalPhone').value = '';
+                document.getElementById('modalDate').value = '';
+                document.getElementById('modalConsent').checked = false;
+            } else {
+                alert('Пожалуйста, заполните обязательные поля и дайте согласие на обработку данных.');
+            }
+        }
+
+        // НАВИГАЦИЯ: ПОДСВЕТКА АКТИВНОЙ ВКЛАДКИ
+        const sections = document.querySelectorAll('section[id]');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        function updateActiveNav() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === current) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        window.addEventListener('load', updateActiveNav);
+
+        // Плавная прокрутка и закрытие мобильного меню
+        document.querySelectorAll('.nav-item a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    const headerOffset = 70;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+                navItems.forEach(item => item.classList.remove('active'));
+                this.closest('.nav-item').classList.add('active');
+                document.getElementById('navList').classList.remove('open');
+            });
+        });
+
+        // БУРГЕР-МЕНЮ
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navList = document.getElementById('navList');
+        burgerBtn.addEventListener('click', function() {
+            navList.classList.toggle('open');
+        });
+
+        // МАСКА ТЕЛЕФОНА
+        document.querySelectorAll('input[type="tel"]').forEach(input => {
+            input.addEventListener('focus', function() {
+                if (this.value === '') {
+                    this.value = '+7 (';
+                }
+            });
+            input.addEventListener('input', function() {
+                let val = this.value.replace(/\D/g, '');
+                if (val.startsWith('7') || val.startsWith('8')) {
+                    val = val.substring(1);
+                }
+                let formatted = '+7 (';
+                if (val.length > 0) formatted += val.substring(0, 3);
+                if (val.length >= 3) formatted += ') ' + val.substring(3, 6);
+                if (val.length >= 6) formatted += '-' + val.substring(6, 8);
+                if (val.length >= 8) formatted += '-' + val.substring(8, 10);
+                this.value = formatted;
+            });
+            input.addEventListener('blur', function() {
+                if (this.value === '+7 (' || this.value === '+7') {
+                    this.value = '';
+                }
+            });
+        });
+
+        // Инициализация
+        renderSpecialists();
+    </script>
+</body>
+</html>
